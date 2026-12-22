@@ -1,0 +1,5 @@
+- **잡은 접속한 서버의 Slurm에 제출합니다.** 서버마다 Slurm이 따로 있어서, 잡은 그 서버의 GPU에서만 실행됩니다. 모든 서버의 상황은 `sq -a`로 보고, 빈 GPU가 있는 서버에 접속해 제출하세요.
+- **GPU를 요청할 때는 GPU 타입을 명시**하세요: `--gres=gpu:<GPU 타입>:<개수>`처럼. 타입 이름은 `sq`로 확인합니다.
+- **`--time`을 적지 않으면 <!-- BEGIN GENERATED: slurm:default_time_seconds:span -->12시간<!-- END GENERATED: slurm:default_time_seconds:span -->으로 실행됩니다.** 한 잡은 최대 <!-- BEGIN GENERATED: slurm:max_time_seconds:span -->7일<!-- END GENERATED: slurm:max_time_seconds:span -->까지 실행할 수 있습니다. 실제 소요 시간에 가깝게 적을수록 빈 자리에 먼저 들어갑니다(backfill).
+- **CPU 수와 메모리는 필요한 만큼 적으세요.** 잡 수, 자원, QoS에 따로 정한 상한은 없습니다. 같은 서버를 쓰는 다른 사람을 생각해 필요한 만큼만 요청하세요.
+- **GPU는 실제로 쓰는 만큼만 요청하세요.** 다 쓰면 `exit` 또는 `scancel <JOBID>`로 바로 반납하세요.

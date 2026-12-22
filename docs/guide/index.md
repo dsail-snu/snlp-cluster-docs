@@ -1,0 +1,14 @@
+# 가이드
+
+클러스터를 쓰며 자주 필요한 일을 주제별로 정리했습니다. 필요한 주제부터 골라 읽어 주세요.
+
+<!-- BEGIN GENERATED: section:guide -->
+- [잡 레시피](job-recipes.md): 복사해서 바로 쓰는 `sbatch`/`srun` 스크립트 모음입니다.
+- [컨테이너](containers.md): Docker/NGC 이미지를 Slurm 잡 안에서 실행하는 방법입니다.
+- [소프트웨어 모듈](modules.md): 여러 버전의 소프트웨어(특히 CUDA)를 명령 한 줄로 바꿔 쓰는 방법입니다.
+- [스토리지와 데이터](storage.md): 파일을 어디에 둘지와 디스크를 느리게 만들지 않는 법을 정리했습니다.
+- [모니터링과 상태 확인](monitoring.md): 클러스터가 지금 얼마나 바쁜지, 내 잡이 GPU를 잘 쓰는지 확인하는 방법입니다.
+- [자주 묻는 질문과 문제 해결](troubleshooting.md): 자주 막히는 상황과 해결 방법입니다.
+<!-- END GENERATED: section:guide -->
+
+규정은 [규정](../policy/index.md)에, 명령과 옵션의 자세한 설명은 [레퍼런스](../reference/index.md)에 있습니다.

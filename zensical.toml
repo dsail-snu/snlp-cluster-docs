@@ -1,0 +1,91 @@
+# Zensical site configuration. How its pages are written: deepops docs/deepops/docs-site-writing.md.
+[project]
+site_name = "SNLP 클러스터 사용 가이드"
+site_description = "SNLP 클러스터 사용법과 규정"
+site_url = "https://dsail-snu.github.io/snlp-cluster-docs/"  # sensitive-guard: allow (public org URL)
+docs_dir = "docs"
+site_dir = "site"
+nav = [
+  { "홈" = "index.md" },
+  { "시작하기" = [
+    "start/index.md",
+    "start/connect.md",
+    "start/first-job.md",
+    "start/slurm-basics.md",
+  ] },
+  { "규정" = [
+    "policy/index.md",
+    "policy/rules.md",
+    "policy/ai-agents.md",
+  ] },
+  { "가이드" = [
+    "guide/index.md",
+    "guide/job-recipes.md",
+    "guide/containers.md",
+    "guide/modules.md",
+    "guide/storage.md",
+    "guide/monitoring.md",
+    "guide/troubleshooting.md",
+  ] },
+  { "레퍼런스" = [
+    "reference/index.md",
+    "reference/slurm.md",
+  ] },
+  { "도움 받기" = "help.md" },
+]
+
+[project.theme]
+language = "ko"
+features = [
+  "content.code.copy",
+  "content.tabs.link",
+  "navigation.footer",
+  "navigation.indexes",
+  "navigation.instant",
+  "navigation.path",
+  "navigation.sections",
+  "navigation.top",
+  "navigation.tracking",
+  "search.highlight",
+  "toc.follow",
+]
+
+[[project.theme.palette]]
+media = "(prefers-color-scheme)"
+toggle.icon = "lucide/sun-moon"
+toggle.name = "밝은 화면으로"
+
+[[project.theme.palette]]
+media = "(prefers-color-scheme: light)"
+scheme = "default"
+toggle.icon = "lucide/sun"
+toggle.name = "어두운 화면으로"
+
+[[project.theme.palette]]
+media = "(prefers-color-scheme: dark)"
+scheme = "slate"
+toggle.icon = "lucide/moon"
+toggle.name = "시스템 설정 따르기"
+
+[project.markdown_extensions]
+admonition = {}
+attr_list = {}
+def_list = {}
+footnotes = {}
+md_in_html = {}
+# Unicode heading anchors, so Korean headings get stable links (e.g. #디버깅).
+toc.permalink = true
+toc.slugify = { object = "pymdownx.slugs.slugify", kwds = { case = "lower" } }
+pymdownx.details = {}
+pymdownx.emoji.emoji_generator = "zensical.extensions.emoji.to_svg"
+pymdownx.emoji.emoji_index = "zensical.extensions.emoji.twemoji"
+pymdownx.highlight.anchor_linenums = true
+pymdownx.highlight.pygments_lang_class = true
+pymdownx.inlinehilite = {}
+pymdownx.keys = {}
+pymdownx.superfences = {}
+# Shared rule blocks (snippets/) included by several pages; a missing one fails the build.
+pymdownx.snippets.base_path = ["snippets"]
+pymdownx.snippets.check_paths = true
+pymdownx.tabbed.alternate_style = true
+pymdownx.tasklist.custom_checkbox = true
