@@ -900,9 +900,19 @@
   "dates": {},
   "environment": [
     {
+      "job": "",
+      "login": "/etc/ai-agent-rules/AGENTS.md",
+      "name": "AIDER_READ"
+    },
+    {
       "job": "/tmp/apptainer-cache",
       "login": "",
       "name": "APPTAINER_CACHEDIR"
+    },
+    {
+      "job": "",
+      "login": "/etc/ai-agent-rules",
+      "name": "COPILOT_CUSTOM_INSTRUCTIONS_DIRS"
     },
     {
       "job": "/tmp/pip-cache",
@@ -1269,6 +1279,26 @@
         "login_leftovers_stopped_mode": "enforce",
         "login_leftovers_zombie_minutes": 60,
         "login_leftovers_zombie_mode": "enforce"
+      }
+    },
+    {
+      "action": "notice, end",
+      "active": true,
+      "admins_after_seconds": null,
+      "admins_alerts": [],
+      "after_seconds": 600,
+      "alert": "LoginLoadProcess",
+      "anchor": "policy/rules/#login-load",
+      "check": "usage",
+      "id": "login-load",
+      "title": "로그인 노드 과부하 프로그램",
+      "title_en": "Programs overloading shared services",
+      "values": {
+        "login_load_polling_minutes": 10,
+        "login_load_polling_mode": "enforce",
+        "login_load_polling_per_minute": 20,
+        "login_load_tree_size_mode": "off",
+        "login_load_tree_size_seconds": 60
       }
     },
     {
@@ -1974,6 +2004,16 @@
       ],
       "use": "로그인 노드 잔여 프로세스",
       "why": "What people leave running on a login node and no longer use (a process after logout, an editor's server, an unattached tmux), which the rule ends; the title says where, as the compute node rules' do."
+    },
+    {
+      "not": [],
+      "scope": [],
+      "title_not": [
+        "로그인 노드 (?:부하|과다 사용) 프로그램",
+        "(?<!로그인 노드 )과부하 프로그램"
+      ],
+      "use": "로그인 노드 과부하 프로그램",
+      "why": "What a login node ends because it loads the scheduler or the shared storage (a loop of squeue, a du of a large tree); 잔여 프로세스 is what is no longer used."
     },
     {
       "not": [],

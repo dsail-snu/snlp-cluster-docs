@@ -30,7 +30,9 @@
 <!-- BEGIN GENERATED: env:table -->
 | 변수 | 로그인 | 잡 안 |
 |---|---|---|
+| `AIDER_READ` | `/etc/ai-agent-rules/AGENTS.md` | 같음 |
 | `APPTAINER_CACHEDIR` | 없음 | `/tmp/apptainer-cache` |
+| `COPILOT_CUSTOM_INSTRUCTIONS_DIRS` | `/etc/ai-agent-rules` | 같음 |
 | `PIP_CACHE_DIR` | 없음 | `/tmp/pip-cache` |
 | `UV_CACHE_DIR` | 없음 | `/tmp/uv-cache` |
 <!-- END GENERATED: env:table -->
