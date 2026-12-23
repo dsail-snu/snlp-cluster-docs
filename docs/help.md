@@ -21,7 +21,7 @@
 <!-- BEGIN GENERATED: chat:channels -->
 | Slack 채널 | 용도 |
 |---|---|
-| `#infra-status-snlp` | 클러스터 상태: GPU 사용 현황, 주간 GPU 사용 현황, 월간 GPU 사용 현황, 스토리지 사용 현황 |
+| `#infra-status-snlp` | 클러스터 상태: GPU usage, Weekly GPU usage, Monthly GPU usage, Storage usage |
 <!-- END GENERATED: chat:channels -->
 
 궁금한 점이나 문제, 요청할 일이 있으면 관리자에게 알려 주세요. 연락 방법은 계정을 발급할 때 알려 드립니다.
