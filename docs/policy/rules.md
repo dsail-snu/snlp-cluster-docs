@@ -55,10 +55,11 @@ Slurm이 요청을 받아들일 노드가 없다고 판정한 잡(대기 사유 
 ### Slurm 잡 밖 GPU 프로세스 { #gpu-outside-job }
 
 <!-- BEGIN GENERATED: rule:gpu-outside-job -->
-Slurm 잡 밖에서도 GPU를 쓸 수 있습니다. GPU마다 누가 쓰고 있는지는 `sq -G`에 보입니다.
+Slurm 잡 밖에서 GPU를 쓰는 것은 **금지**입니다. 발견하는 즉시 프로세스를 자동으로 종료하고, Docker 컨테이너는 볼륨을 남기고 삭제합니다. 이런 일이 생기면 본인과 관리자에게 알립니다.
 <!-- END GENERATED: rule:gpu-outside-job -->
 
-다만 잡 밖에서 쓰는 GPU는 Slurm이 모르므로, Slurm이 같은 GPU를 다른 사람의 잡에 줄 수 있습니다. 다른 사람과 겹치지 않게 쓰려면 Slurm 잡으로 받으세요.
+잡 밖에서 쓰는 GPU는 Slurm이 모르므로 같은 GPU를 다른 사람의 잡에 주게 됩니다. 짧은 테스트도 `srun`으로 GPU를 받아 실행하세요.
+GPU가 필요 없는 프로그램과 컨테이너는 셸에서 바로 실행해도 됩니다.
 
 ### 실행 중인 잡 안으로 들어가야 할 때
 

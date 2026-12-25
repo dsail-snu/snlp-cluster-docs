@@ -186,8 +186,7 @@ sreport cluster AccountUtilizationByUser start=<시작 날짜> -t hours   # 기�
 
 ### Slurm 잡 밖에서 GPU를 써도 되나요?
 
-쓸 수 있습니다. 다만 잡 밖에서 쓰는 GPU는 Slurm이 모르므로, Slurm이 같은 GPU를 다른 사람의 잡에 줄 수 있습니다.
-GPU를 오래 쓰는 작업은 Slurm 잡으로 제출하세요. -> [Slurm 잡 밖 GPU 프로세스](../policy/rules.md#gpu-outside-job)
+아니요. 잡 밖에서 GPU를 쓰는 프로세스는 자동으로 종료됩니다. 짧은 테스트도 `srun`으로 GPU를 받아 실행하세요. -> [Slurm 잡 밖 GPU 프로세스](../policy/rules.md#gpu-outside-job)
 
 ### AI 에이전트로 잡 제출이나 SSH를 해도 되나요?
 

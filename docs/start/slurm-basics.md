@@ -178,7 +178,7 @@ sacct --starttime=today      # 오늘 내 잡들
 2. **잡은 접속한 서버의 GPU에서 실행됩니다.** 빈 GPU가 있는 서버는 `sq -a`로 찾으세요.
 3. **파티션은 적지 마세요.** CPU 수와 메모리는 `--cpus-per-task`, `--mem`으로 필요한 만큼 적습니다. -> [자원 요청](../reference/slurm.md#자원-요청)
 4. **GPU를 점유하는 세션**(인터랙티브 셸, 노트북, 대기 중인 추론 서버 등)은 다 쓰면 즉시 반납하세요. -> [GPU 사용](../policy/rules.md#gpu-사용)
-5. **GPU를 오래 쓰는 작업은 Slurm 잡으로 제출하세요.** 잡 밖에서 쓰는 GPU는 Slurm이 모르므로 다른 사람의 잡과 겹칠 수 있습니다. -> [Slurm 잡 밖 GPU 프로세스](../policy/rules.md#gpu-outside-job)
+5. **GPU는 Slurm 잡 안에서만 쓰세요.** 잡 밖에서 GPU를 쓰는 프로세스는 자동으로 종료됩니다. -> [Slurm 잡 밖 GPU 프로세스](../policy/rules.md#gpu-outside-job)
 
 ## 다음 단계
 

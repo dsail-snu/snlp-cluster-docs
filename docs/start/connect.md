@@ -96,15 +96,14 @@ ssh <이름>
 
 ## 서버에서 실행하는 작업
 
-서버는 접속해서 코드를 편집하는 곳이면서, 잡이 실행되는 곳입니다. 셸에서 프로그램을 바로 실행할 수도 있습니다.
+서버는 접속해서 코드를 편집하는 곳이면서, 잡이 실행되는 곳입니다. GPU가 필요 없는 프로그램은 셸에서 바로 실행해도 됩니다.
 
-다만 Slurm 잡 밖에서 쓰는 GPU는 Slurm이 모르므로, Slurm이 같은 GPU를 다른 사람의 잡에 줄 수 있습니다.
-학습, 추론처럼 **GPU를 오래 쓰는 작업은 `srun`이나 `sbatch`로 제출**하세요. -> [Slurm 기초](slurm-basics.md), [Slurm 잡 밖 GPU 프로세스](../policy/rules.md#gpu-outside-job)
+**GPU는 Slurm 잡 안에서만 쓸 수 있습니다.** 짧은 테스트도 `srun`이나 `sbatch`로 GPU를 받아 실행하세요. -> [Slurm 기초](slurm-basics.md), [Slurm 잡 밖 GPU 프로세스](../policy/rules.md#gpu-outside-job)
 
 | 셸에서 바로 | Slurm 잡으로 |
 |---------|-----------|
-| 코드 편집, git, 가벼운 스크립트 | GPU 학습, 추론 |
-| `sbatch`, `srun`으로 잡 제출 | 오래 걸리는 GPU 작업 |
+| 코드 편집, git, 가벼운 스크립트 | GPU를 쓰는 모든 작업 |
+| `sbatch`, `srun`으로 잡 제출 | CPU나 메모리를 많이 쓰는 작업 |
 | 가벼운 빌드, 결과 확인 | 끝날 때까지 두고 가는 작업 |
 
 쓰지 않는 채 남아 있는 프로세스는 자동으로 정리됩니다. 기준은 [규정](../policy/rules.md#login-leftovers)에 있습니다.

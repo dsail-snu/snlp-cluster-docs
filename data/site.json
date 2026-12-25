@@ -1174,7 +1174,7 @@
       "title": "컴퓨팅 노드의 Slurm 잡 밖 컨테이너",
       "title_en": "Containers outside Slurm jobs on compute nodes",
       "values": {
-        "cluster_remove_containers": "off"
+        "cluster_remove_containers": "enforce"
       }
     },
     {
@@ -1217,7 +1217,7 @@
     },
     {
       "action": "notice, end",
-      "active": false,
+      "active": true,
       "admins_after_seconds": null,
       "admins_alerts": [
         {
@@ -1235,7 +1235,7 @@
       "title": "Slurm 잡 밖 GPU 프로세스",
       "title_en": "GPU processes outside Slurm jobs",
       "values": {
-        "cluster_end_gpu_processes": "off"
+        "cluster_end_gpu_processes": "enforce"
       }
     },
     {
