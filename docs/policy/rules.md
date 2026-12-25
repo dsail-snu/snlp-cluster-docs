@@ -38,7 +38,7 @@
 ### <!-- BEGIN GENERATED: rule:unrunnable-job:title -->실행 불가 잡<!-- END GENERATED: rule:unrunnable-job:title --> { #unrunnable-job }
 
 <!-- BEGIN GENERATED: rule:unrunnable-job -->
-Slurm이 요청을 받아들일 노드가 없다고 판정한 잡(대기 사유 `BadConstraints`)은 실행되지 않습니다. 클러스터 구성이 바뀌어 요청한 GPU 타입이나 노드가 없어지면 이렇게 됩니다. 이런 잡은 **1시간** 뒤 자동으로 취소하며, 따로 알리지 않습니다. 요청을 바꿔 다시 제출하세요.
+Slurm이 요청을 받아들일 노드가 없다고 판정한 잡(대기 사유 `BadConstraints`)은 실행되지 않습니다. 클러스터 구성이 바뀌어 요청한 GPU 타입이나 노드가 없어지면 이렇게 됩니다. 이런 잡은 **1시간** 뒤 자동으로 취소합니다. 요청을 바꿔 다시 제출하세요.
 <!-- END GENERATED: rule:unrunnable-job -->
 
 ## GPU 사용
