@@ -1072,7 +1072,7 @@
       "title": "GPU 유휴 잡",
       "title_en": "Jobs leaving GPUs idle",
       "values": {
-        "cluster_cancel_idle_gpus": "report",
+        "cluster_cancel_idle_gpus": "enforce",
         "slurm_usage_report_idle_hours": 2,
         "slurm_usage_report_idle_util_threshold": 5
       }
