@@ -42,7 +42,7 @@ ssh -p <SSH 포트> <아이디>@<로그인 주소>
 | `Priority` | 우선순위가 더 높은 잡이 앞에 있음 | 기다리기. 급하면 `--qos=medium`이나 `--qos=high` 검토 |
 | `ReqNodeNotAvail`, `Reserved` | 점검이나 예약으로 노드를 쓸 수 없음 | 점검이 끝날 때까지 기다리기. 점검의 시작과 종료는 Slack 상태 채널에서 알려 드림 |
 | `Dependency` | 선행 잡(`--dependency`)을 기다리는 중 | 선행 잡 상태 확인 |
-| `DependencyNeverSatisfied` | 선행 잡이 조건을 만족하지 못하고 끝남 | 잡을 취소하고 다시 제출 |
+| `DependencyNeverSatisfied` | 선행 잡이 조건을 만족하지 못하고 끝남 | 잡은 자동으로 취소됨. 원인을 고친 뒤 다시 제출 |
 | `BeginTime` | `--begin`으로 정한 시각을 기다리는 중 | 정상. 그 시각에 시작됨 |
 | `JobHeldUser` | 내가 잡을 보류함(`scontrol hold`) | `scontrol release <JOBID>` |
 | `JobHeldAdmin` | 관리자가 잡을 보류함 | 관리자에게 문의 |

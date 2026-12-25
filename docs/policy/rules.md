@@ -148,7 +148,7 @@ cloudflared, ngrok, VS Code Tunnel 같은 터널 프로그램은 **금지**입�
 
 | 대상 | 기준 | 조치 | 대신 사용할 명령 |
 |---|---|---|---|
-| Slurm 명령(`squeue`, `sinfo`, `sacct` 등)을 계속 실행하는 프로그램 | 1분에 **20번** 이상, **10분** 동안 계속 | 자동 종료 | `sq -i <초>` |
+| Slurm 명령(`squeue`, `sinfo`, `sacct` 등)을 계속 실행하는 프로그램 | 같은 조회를 **2초**에 한 번보다 자주, **10분** 동안 계속 | 자동 종료 | `sq -i <초>` |
 
 종료한 뒤 본인에게 DM으로 알립니다.
 <!-- END GENERATED: rule:login-load -->
