@@ -82,6 +82,9 @@
 | `--resources` | the CPU / memory / GPU table |
 | `-d`, `--detail` | full node states and reasons, and who is behind each pending reason |
 | `--group` | pending jobs above running ones (--no-group: job ID order) |
+| `--start` | only the pending jobs, with when Slurm expects each to start (empty: not worked out yet), the first to start first |
+| `-S`, `--sort` `COLUMNS` | the job list by these columns, a - before one for the largest first, as --sort=-prio (id, name, user, state, partition, qos, nodes, cpu, gres, time, limit, prio, start) |
+| `-r`, `--array` | each waiting task of a job array on a line of its own |
 | `--split` | break each pool into the partitions it is split across |
 | `--cpu-nodes` | the nodes of pools without GPUs, not only their totals (기본: 켬) |
 | `--view` `WHICH` | the resource table: grouped (pools, their nodes), partitions, nodes or gpus (기본: `gpus`) |
@@ -103,6 +106,7 @@
 | 옵션 | 설명 |
 |---|---|
 | `-u`, `--user` `NAME` | someone else's figures instead of yours |
+| `-a`, `--all` | every rule on a line of its own, those with nothing of yours too |
 | `--json` | one object, schema 1 (below) |
 | `--theme` `FLAVOUR` | catppuccin flavour: mocha (default), macchiato, frappe, latte. $CLUSTER_THEME sets it for every cluster command |
 | `--themes` | list the flavours with a swatch |
