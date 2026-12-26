@@ -74,10 +74,14 @@ torchrun --standalone --nproc_per_node="$SLURM_GPUS_ON_NODE" train_ddp.py
 
 GPU가 필요 없는 전처리, 분석 등에 씁니다. **GPU 옵션을 빼면** CPU 잡이 됩니다.
 
+<!-- BEGIN GENERATED: policy:cpu_jobs_on_gpu_nodes -->
+GPU를 요청하지 않은 잡(CPU 잡)은 GPU 노드에서 GPU 잡의 몫을 뺀 나머지 CPU를 함께 씁니다. 지금 비어 있는 수는 `sq` 자원 표의 맨 오른쪽 `CPU` 열에 나옵니다. 쓸 수 있는 수보다 많이 요청하면 제출이 거부되고, 그 노드에서 요청할 수 있는 수가 화면에 표시됩니다.
+<!-- END GENERATED: policy:cpu_jobs_on_gpu_nodes -->
+
 ```bash
 #!/bin/bash
 #SBATCH --job-name=preprocess
-#SBATCH --cpus-per-task=8           # 필요한 만큼. 메모리는 CPU 수에 비례해 자동 할당
+#SBATCH --cpus-per-task=4           # 필요한 만큼. 메모리는 CPU 수에 비례해 자동 할당
 #SBATCH --time=02:00:00
 #SBATCH --output=logs/%x-%j.out
 

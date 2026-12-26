@@ -47,7 +47,7 @@
             "-a",
             "--all"
           ],
-          "help": "include QoS held by no user (Slurm's built-in normal)",
+          "help": "include QoS held by no user",
           "metavar": ""
         },
         {
@@ -263,7 +263,7 @@
           "flags": [
             "--group"
           ],
-          "help": "pending jobs above running ones (--no-group: job ID order)",
+          "help": "pending jobs above running ones, each by pool; then by node and QoS, or the pending by priority (--no-group: job ID order)",
           "metavar": ""
         },
         {
@@ -303,6 +303,14 @@
           ],
           "help": "the nodes of pools without GPUs, not only their totals",
           "metavar": ""
+        },
+        {
+          "default": "gpus",
+          "flags": [
+            "--pool-order"
+          ],
+          "help": "the pools without GPUs, then the others by their GPUs (gpus: the oldest generation first) or by their nodes' numbers (nodes)",
+          "metavar": "BY"
         },
         {
           "default": "gpus",
@@ -981,11 +989,11 @@
       "cpus": 0,
       "default": true,
       "gpu_types": [
-        "a40",
-        "rtx_8000",
+        "titan_v",
         "v100",
         "2080_ti",
-        "titan_v"
+        "rtx_8000",
+        "a40"
       ],
       "gpus": 8,
       "max_time_seconds": 604800,
@@ -1006,6 +1014,7 @@
   "policy": {
     "accounting_known": true,
     "actions_days": 7,
+    "cpu_jobs_on_gpu_nodes": null,
     "cpu_jobs_use_default_memory": true,
     "force_gpu_partition": false,
     "gpu_jobs_use_defaults": true,
@@ -1043,16 +1052,13 @@
       "gpu_default": false,
       "max_cpus_per_person": null,
       "max_wall_seconds": null,
-      "name": "high",
+      "name": "low",
       "own": false,
       "partitions": [],
-      "preempt": [
-        "medium",
-        "low"
-      ],
+      "preempt": [],
       "running_per_person": null,
       "shares_license": [],
-      "tier": 3
+      "tier": 1
     },
     {
       "by_time": null,
@@ -1072,20 +1078,23 @@
       "gpu_default": false,
       "max_cpus_per_person": null,
       "max_wall_seconds": null,
-      "name": "low",
+      "name": "high",
       "own": false,
       "partitions": [],
-      "preempt": [],
+      "preempt": [
+        "low",
+        "medium"
+      ],
       "running_per_person": null,
       "shares_license": [],
-      "tier": 1
+      "tier": 3
     }
   ],
   "quota": {},
   "report_titles": {
-    "disk": "Storage usage",
+    "disk": "Daily storage usage",
     "monthly": "Monthly GPU usage",
-    "usage": "GPU usage",
+    "usage": "Daily GPU usage",
     "weekly": "Weekly GPU usage"
   },
   "reports": {
