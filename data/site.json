@@ -1049,8 +1049,10 @@
   "qos": [
     {
       "by_time": null,
+      "cpus_of_cpu_jobs": false,
       "gpu_default": false,
       "max_cpus_per_person": null,
+      "max_gpu_seconds": null,
       "max_wall_seconds": null,
       "name": "low",
       "own": false,
@@ -1062,8 +1064,10 @@
     },
     {
       "by_time": null,
+      "cpus_of_cpu_jobs": false,
       "gpu_default": false,
       "max_cpus_per_person": null,
+      "max_gpu_seconds": null,
       "max_wall_seconds": null,
       "name": "medium",
       "own": false,
@@ -1075,8 +1079,10 @@
     },
     {
       "by_time": null,
+      "cpus_of_cpu_jobs": false,
       "gpu_default": false,
       "max_cpus_per_person": null,
+      "max_gpu_seconds": null,
       "max_wall_seconds": null,
       "name": "high",
       "own": false,

@@ -21,7 +21,7 @@ repos:
       - id: check-yaml
 
   - repo: https://github.com/12kimih/deepops
-    rev: 8eee05e0f15b0c8f3bd0a96180facac66e3d47ca
+    rev: adec3ba508e36c61a4b7e4bdeb34812ec43bc84f
     hooks:
       - {id: sensitive-guard, args: [--site-public]}
       - {id: sensitive-guard-message, args: [--site-public]}
