@@ -315,12 +315,13 @@ trap 'touch "$CKPT_DIR/ckpt.request"' TERM
 |---|---|
 | 파티션 | 서버마다 하나이고 자동으로 정해집니다. **적지 않습니다** |
 | GPU | `--gres=gpu:<GPU 타입>:N` (또는 `--gpus=<GPU 타입>:N`). 타입을 **항상 적습니다** |
-| CPU | `--cpus-per-task`(`-c`)로 필요한 만큼. 적지 않으면 1개 |
-| 메모리 | `--mem`으로 필요한 만큼. 적지 않으면 받은 CPU 수에 비례한 양 |
+| CPU | GPU 잡은 GPU 수에 비례해 자동 할당(적어도 무시됩니다). CPU 잡은 `--cpus-per-task`(`-c`)로 필요한 만큼, 적지 않으면 1개 |
+| 메모리 | GPU 잡은 GPU 수에, CPU 잡은 CPU 수에 비례해 자동 할당. `--mem`, `--mem-per-cpu`, `--mem-per-gpu`를 적으면 제출이 **거부**됩니다 |
 
 - GPU 타입 이름은 `sq`나 `sinfo -o "%G"`로 확인합니다.
 - 한 잡이 요청할 수 있는 GPU 수는 그 서버에 달린 GPU 수까지입니다.
-- 같은 서버를 쓰는 다른 사람을 생각해 CPU와 메모리도 필요한 만큼만 요청하세요.
+- GPU 한 장에 딸린 CPU와 메모리는 서버마다 다릅니다. CPU 잡에서 메모리가 더 필요하면 CPU를 더 요청하세요.
+- GPU 잡의 태스크 수(`--ntasks`)는 GPU 수까지입니다(GPU당 태스크 1개).
 
 실제로 받은 양은 아래 명령으로 확인합니다.
 
@@ -363,9 +364,9 @@ sacctmgr show qos format=Name,Priority,Flags,MaxWall,MaxTRESPU%30,GrpTRES%30
 --gres=gpu:<GPU 타입>:N          GPU 타입과 개수 (항상 적기)
 --gpus=<GPU 타입>:N              다른 표기
 --gpus-per-node=<GPU 타입>:N     다른 표기
---cpus-per-task=N                태스크당 CPU (필요한 만큼)
---cpus-per-gpu=N                 GPU당 CPU
---mem=NG                         메모리 (필요한 만큼)
+--cpus-per-task=N                태스크당 CPU (CPU 잡만. GPU 잡은 무시 -> 자동)
+--cpus-per-gpu=N                 GPU당 CPU (무시 -> 자동)
+--mem=NG                         메모리 (거부 -> 자동)
 --ntasks=N / --ntasks-per-node=N 태스크 분배
 
 # 메타, 스케줄

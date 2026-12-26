@@ -101,7 +101,7 @@ GPU 타입 이름을 확인하세요. 쓸 수 있는 이름은 `sinfo -o "%G"`�
 - 배치 크기나 데이터로더 워커 수를 줄이세요.
 - 실제 사용량은 끝난 잡이면 `sacct -j <JOBID> --format=JobID,MaxRSS,ReqMem,State`,
   실행 중인 잡이면 `sstat -j <JOBID> --format=MaxRSS`로 봅니다.
-- 메모리가 더 필요하면 `--mem`을 늘려 다시 제출하세요. -> [자원 요청](../reference/slurm.md#자원-요청)
+- GPU 잡의 메모리는 GPU 수에, CPU 잡의 메모리는 CPU 수에 비례해 정해집니다. CPU 잡이라면 `--cpus-per-task`를 늘리세요. GPU 잡에서 그래도 모자라면 관리자에게 문의하세요. -> [자원 요청](../reference/slurm.md#자원-요청)
 
 ### 잡이 갑자기 다시 큐로 돌아갔어요
 
@@ -165,8 +165,8 @@ SSD의 본인 폴더나 잡의 `/tmp`에서 하세요. -> [스토리지](storage
 
 ### 파티션, CPU, 메모리를 꼭 지정해야 하나요?
 
-파티션은 적지 않습니다. 서버마다 하나이고 자동으로 정해집니다. CPU 수(`--cpus-per-task`)와 메모리(`--mem`)는
-필요한 만큼 적으세요. -> [자원 요청](../reference/slurm.md#자원-요청)
+파티션은 적지 않습니다. 서버마다 하나이고 자동으로 정해집니다. GPU 잡은 GPU 타입과 개수만 적으면 CPU와 메모리가 GPU 수에 맞춰 할당됩니다.
+CPU 잡은 CPU 수(`--cpus-per-task`)만 필요한 만큼 적으세요. 어느 잡이든 메모리를 적으면 제출이 거부됩니다. -> [자원 요청](../reference/slurm.md#자원-요청)
 
 ### 어떤 GPU 타입을 써야 하나요?
 

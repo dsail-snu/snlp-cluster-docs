@@ -91,7 +91,7 @@ exit                           # 끝나면 반드시 나가서 자원 반납
 ```
 
 - `--pty bash -i`: 대화형 셸을 엽니다.
-- **파티션은 적지 않습니다.** CPU 수와 메모리는 필요한 만큼 `--cpus-per-task`, `--mem`으로 적습니다. -> [자원 요청](../reference/slurm.md#자원-요청)
+- **파티션과 메모리는 적지 않습니다.** GPU 잡은 GPU 타입과 개수만, CPU 잡은 CPU 수(`--cpus-per-task`)만 적으면 나머지는 자동으로 정해집니다. -> [자원 요청](../reference/slurm.md#자원-요청)
 
 !!! warning "인터랙티브 셸은 GPU를 계속 점유합니다"
     빠져나오기 전까지 GPU를 점유합니다. 다 쓰면 즉시 빠져나오세요.
@@ -137,7 +137,7 @@ tail -f logs/resnet-<JOBID>.out  # 로그 실시간 보기
 | `--output=` / `--error=` | 로그 파일. `%x`=잡 이름, `%j`=JOBID, `%N`=노드 이름 |
 | `--time=D-HH:MM:SS` | 최대 실행 시간. 필요한 만큼만 (짧을수록 빨리 시작). 안 적으면 <!-- BEGIN GENERATED: slurm:default_time_seconds:span -->12시간<!-- END GENERATED: slurm:default_time_seconds:span -->, 최대 <!-- BEGIN GENERATED: slurm:max_time_seconds:span -->7일<!-- END GENERATED: slurm:max_time_seconds:span --> |
 | `--qos=NAME` | QoS. 생략하면 `low`(선점될 수 있음). 내가 쓸 수 있는 QoS는 `qos -m`으로 확인 |
-| `--cpus-per-task=N`, `--mem=` | CPU 수와 메모리. 필요한 만큼 |
+| `--cpus-per-task=N` | CPU 수(CPU 잡만). 메모리는 자동으로 할당됩니다 |
 | `--array=0-9` | 배열 잡(같은 스크립트를 여러 번). -> [잡 레시피](../guide/job-recipes.md) |
 
 바로 복사해 쓰는 템플릿은 [잡 레시피](../guide/job-recipes.md)에 있습니다.
@@ -176,7 +176,7 @@ sacct --starttime=today      # 오늘 내 잡들
 
 1. **GPU 타입을 항상 적으세요.** `--gres=gpu:<GPU 타입>:N`처럼 씁니다.
 2. **잡은 접속한 서버의 GPU에서 실행됩니다.** 빈 GPU가 있는 서버는 `sq -a`로 찾으세요.
-3. **파티션은 적지 마세요.** CPU 수와 메모리는 `--cpus-per-task`, `--mem`으로 필요한 만큼 적습니다. -> [자원 요청](../reference/slurm.md#자원-요청)
+3. **파티션과 메모리는 적지 마세요.** GPU 잡은 GPU 타입과 개수만, CPU 잡은 CPU 수만 적습니다. -> [자원 요청](../reference/slurm.md#자원-요청)
 4. **GPU를 점유하는 세션**(인터랙티브 셸, 노트북, 대기 중인 추론 서버 등)은 다 쓰면 즉시 반납하세요. -> [GPU 사용](../policy/rules.md#gpu-사용)
 5. **GPU는 Slurm 잡 안에서만 쓰세요.** 잡 밖에서 GPU를 쓰는 프로세스는 자동으로 종료됩니다. -> [Slurm 잡 밖 GPU 프로세스](../policy/rules.md#gpu-outside-job)
 

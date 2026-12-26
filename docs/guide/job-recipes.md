@@ -6,8 +6,8 @@
 !!! warning "모든 잡에 공통"
     - 모든 잡은 [잡 제출 규칙](../policy/rules.md#잡-제출-규칙)을 따릅니다.
     - 잡은 접속한 서버의 Slurm에 제출되고, **그 서버의 GPU**에서 실행됩니다.
-    - GPU 잡은 **GPU 타입과 개수**를 적습니다. 파티션은 적지 않습니다.
-    - CPU 수(`--cpus-per-task`)와 메모리(`--mem`)는 필요한 만큼 적습니다. ([자원 요청](../reference/slurm.md#자원-요청))
+    - GPU 잡은 **GPU 타입과 개수만** 적습니다. 파티션, CPU, 메모리는 적지 않습니다.
+    - CPU 잡은 CPU 수(`--cpus-per-task`)만 필요한 만큼 적습니다. 메모리는 CPU 수에 비례해 자동으로 할당됩니다. ([자원 요청](../reference/slurm.md#자원-요청))
 
 | 확인할 값 | 명령 |
 |---|---|
@@ -27,9 +27,7 @@
 ```bash
 #!/bin/bash
 #SBATCH --job-name=train
-#SBATCH --gres=gpu:<GPU 타입>:1
-#SBATCH --cpus-per-task=8           # 필요한 만큼
-#SBATCH --mem=32G                   # 필요한 만큼
+#SBATCH --gres=gpu:<GPU 타입>:1     # CPU와 메모리는 GPU 수에 맞춰 자동 할당
 #SBATCH --time=04:00:00             # 필요한 만큼만. 짧을수록 backfill로 빨리 시작됩니다
 #SBATCH --output=logs/%x-%j.out
 #SBATCH --error=logs/%x-%j.err
@@ -56,9 +54,7 @@ mkdir -p logs && sbatch train.sbatch
 ```bash
 #!/bin/bash
 #SBATCH --job-name=ddp
-#SBATCH --gres=gpu:<GPU 타입>:4     # GPU 4장
-#SBATCH --cpus-per-task=32          # 필요한 만큼
-#SBATCH --mem=128G                  # 필요한 만큼
+#SBATCH --gres=gpu:<GPU 타입>:4     # GPU 4장. CPU와 메모리는 자동 할당
 #SBATCH --time=08:00:00
 #SBATCH --output=logs/%x-%j.out
 
@@ -81,8 +77,7 @@ GPU가 필요 없는 전처리, 분석 등에 씁니다. **GPU 옵션을 빼면*
 ```bash
 #!/bin/bash
 #SBATCH --job-name=preprocess
-#SBATCH --cpus-per-task=8           # 필요한 만큼
-#SBATCH --mem=16G                   # 필요한 만큼
+#SBATCH --cpus-per-task=8           # 필요한 만큼. 메모리는 CPU 수에 비례해 자동 할당
 #SBATCH --time=02:00:00
 #SBATCH --output=logs/%x-%j.out
 
@@ -386,8 +381,8 @@ module load cuda/<버전>
 | `--job-name=` | 잡 이름 | 알아보기 쉬운 이름 |
 | `--qos=` | QoS | 생략하면 `low`. 먼저 실행해야 할 때 `medium`이나 `high` |
 | `--time=D-HH:MM:SS` | 최대 실행 시간 | 필요한 만큼만. 최대 <!-- BEGIN GENERATED: slurm:max_time_seconds:span -->7일<!-- END GENERATED: slurm:max_time_seconds:span --> |
-| `--cpus-per-task=` | 태스크당 CPU | 필요한 만큼 |
-| `--mem=` | 메모리 | 필요한 만큼 |
+| `--cpus-per-task=` | 태스크당 CPU | CPU 잡만 필요한 만큼. GPU 잡은 **생략** |
+| `--mem=` | 메모리 | **생략**. 적으면 제출이 거부됩니다 |
 | `--output=` / `--error=` | 로그 파일 | `logs/%x-%j.out` 패턴 |
 | `--array=A-B%C` | 배열 잡(동시 C개) | 스윕 |
 | `--dependency=` | 잡 의존성 | 파이프라인 |
