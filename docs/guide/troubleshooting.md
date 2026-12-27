@@ -141,21 +141,6 @@ sacct -j <JOBID> -X --format=JobID,State%30,ExitCode,Reason%30
 `module avail cuda`로 설치된 버전을 확인하세요. 원하는 버전이 없으면 CUDA가 들어 있는 컨테이너를 쓰거나
 관리자에게 요청하세요. -> [모듈](modules.md)
 
-### Ray가 `/tmp/ray` 권한 오류로 시작하지 않아요
-
-Ray는 기본으로 서버의 `/tmp/ray`에 소켓과 로그를 둡니다. 같은 서버에서 다른 사람의 Ray가 이 디렉터리를 먼저
-만들었다면 내 Ray는 `Permission denied`로 시작하지 못합니다. 내 Ray 둘이 한 서버에서 돌면 서로의 세션이 섞입니다.
-잡마다 따로 쓰도록 스크립트 안에서 경로를 지정하세요.
-
-```bash
-export RAY_TMPDIR=/tmp/ray-$SLURM_JOB_ID      # ray.init(), ray start가 이 아래(<경로>/ray)를 씁니다
-# 또는: ray start --head --temp-dir=/tmp/ray-$SLURM_JOB_ID
-```
-
-- `/tmp` 아래의 짧은 경로를 쓰세요. Ray의 소켓 경로에는 길이 제한(107바이트)이 있어 `/home` 아래의 긴 경로는 실패할 수 있습니다.
-- 잡이 끝나면 잡의 `/tmp`는 지워집니다. 로그를 남기려면 잡 안에서 필요한 것만 홈으로 복사하세요.
-  -> [자원 격리](../reference/slurm.md#자원-격리)
-
 ### 디스크 접근이 느려요
 
 같은 서버를 쓰는 누군가 그 디스크에 큰 부하를 주고 있을 수 있습니다. 내 작업도 데이터가 크거나 작은 파일이 많은 I/O(읽기와 쓰기)라면
@@ -172,7 +157,7 @@ CPU 잡은 CPU 수(`--cpus-per-task`)만 필요한 만큼 적으세요. 어느 �
 
 `sq -a`로 모든 서버의 GPU 타입과 남은 양을 보고 고른 뒤, 그 GPU가 있는 서버에 접속해 제출하세요. 큰 모델처럼 GPU 메모리가 많이 필요하면
 메모리가 큰 타입을, 그렇지 않으면 여유 있는 타입을 쓰세요. 공정 분배(fairshare) 점수에
-세는 가중치는 GPU 타입마다 다를 수 있습니다. -> [Fairshare와 과금](../reference/slurm.md#fairshare와-과금)
+셀 때는 GPU 타입과 관계없이 한 장을 똑같이 셉니다. -> [Fairshare와 과금](../reference/slurm.md#fairshare와-과금)
 
 ### 내가 쓴 자원을 보고 싶어요
 

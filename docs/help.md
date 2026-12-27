@@ -36,8 +36,6 @@
 
 | 명령 | 역할 |
 |---|---|
-| `/snlp-cluster join` | 클러스터 계정 신청 |
-| `/snlp-cluster leave` | 계정 정리 신청 (졸업 등) |
 | `/snlp-cluster unban` | 로그인 실패로 차단된 IP 주소 해제 신청 |
 | `/snlp-cluster usage` | 규칙별 내 현황 (로그인 노드의 `usage`와 같은 내용) |
 | `/snlp-cluster help` | 명령 목록 |

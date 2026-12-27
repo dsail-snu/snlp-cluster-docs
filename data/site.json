@@ -3,14 +3,6 @@
     "command": "/snlp-cluster",
     "subcommands": [
       {
-        "help": "클러스터 계정 신청",
-        "name": "join"
-      },
-      {
-        "help": "계정 정리 신청 (졸업 등)",
-        "name": "leave"
-      },
-      {
         "help": "로그인 실패로 차단된 IP 주소 해제 신청",
         "name": "unban"
       },
