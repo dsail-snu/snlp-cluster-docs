@@ -1044,38 +1044,46 @@
       "cpus_of_cpu_jobs": false,
       "gpu_default": false,
       "max_cpus_per_person": null,
-      "max_gpu_seconds": null,
-      "max_wall_seconds": null,
       "name": "low",
       "own": false,
       "partitions": [],
       "preempt": [],
       "running_per_person": null,
+      "shared": false,
       "shares_license": [],
-      "tier": 1
+      "tier": 1,
+      "times": [
+        {
+          "partitions": [],
+          "seconds": null
+        }
+      ]
     },
     {
       "by_time": null,
       "cpus_of_cpu_jobs": false,
       "gpu_default": false,
       "max_cpus_per_person": null,
-      "max_gpu_seconds": null,
-      "max_wall_seconds": null,
       "name": "medium",
       "own": false,
       "partitions": [],
       "preempt": [],
       "running_per_person": null,
+      "shared": false,
       "shares_license": [],
-      "tier": 2
+      "tier": 2,
+      "times": [
+        {
+          "partitions": [],
+          "seconds": null
+        }
+      ]
     },
     {
       "by_time": null,
       "cpus_of_cpu_jobs": false,
       "gpu_default": false,
       "max_cpus_per_person": null,
-      "max_gpu_seconds": null,
-      "max_wall_seconds": null,
       "name": "high",
       "own": false,
       "partitions": [],
@@ -1084,8 +1092,15 @@
         "medium"
       ],
       "running_per_person": null,
+      "shared": false,
       "shares_license": [],
-      "tier": 3
+      "tier": 3,
+      "times": [
+        {
+          "partitions": [],
+          "seconds": null
+        }
+      ]
     }
   ],
   "quota": {},
@@ -1096,10 +1111,10 @@
     "weekly": "Weekly GPU usage"
   },
   "reports": {
-    "disk": "*-*-* 09:00:00",
-    "monthly": "*-*-01 09:00:00",
+    "disk": "*-*-* 00:05:00",
+    "monthly": "*-*-01 00:15:00",
     "usage": "hourly",
-    "weekly": "Mon *-*-* 09:00:00"
+    "weekly": "Mon *-*-* 00:10:00"
   },
   "rules": [
     {

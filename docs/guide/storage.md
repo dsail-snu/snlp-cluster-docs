@@ -92,11 +92,11 @@ rsync -avP -e "ssh -p <SSH 포트>" <아이디>@<로그인 주소>:/media/<폴�
 ## 용량과 정리
 
 <!-- BEGIN GENERATED: quota:section -->
-사용자별 스토리지 한도는 없습니다. 사용량은 Slack의 스토리지 사용 현황(매일 09:00)으로 알려 드립니다.
+사용자별 스토리지 한도는 없습니다. 사용량은 Slack의 스토리지 사용 현황(매일 00:05)으로 알려 드립니다.
 <!-- END GENERATED: quota:section -->
 
 - 내 사용량은 `du`로 직접 세지 말고 <!-- BEGIN GENERATED: command:usage:storage -->`usage storage`<!-- END GENERATED: command:usage:storage -->로 확인하세요: <!-- BEGIN GENERATED: command:usage:storage:what -->내 사용량과 파일 수, 경고 수준과 한도<!-- END GENERATED: command:usage:storage:what -->.
-  전체는 Slack의 스토리지 사용 현황(<!-- BEGIN GENERATED: reports:disk -->매일 09:00<!-- END GENERATED: reports:disk -->)으로 봅니다.
+  전체는 Slack의 스토리지 사용 현황(<!-- BEGIN GENERATED: reports:disk -->매일 00:05<!-- END GENERATED: reports:disk -->)으로 봅니다.
 - **다 쓴 중간 산출물과 오래된 체크포인트는 정리**해 주세요. 같은 서버를 쓰는 모든 사람이 함께 쓰는 디스크입니다.
 
 ## 더 읽기

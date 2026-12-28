@@ -156,7 +156,7 @@ cloudflared, ngrok, VS Code Tunnel 같은 터널 프로그램은 **금지**입�
 ## 스토리지 한도 { #disk }
 
 <!-- BEGIN GENERATED: quota:section -->
-사용자별 스토리지 한도는 없습니다. 사용량은 Slack의 스토리지 사용 현황(매일 09:00)으로 알려 드립니다.
+사용자별 스토리지 한도는 없습니다. 사용량은 Slack의 스토리지 사용 현황(매일 00:05)으로 알려 드립니다.
 <!-- END GENERATED: quota:section -->
 
 내 사용량은 <!-- BEGIN GENERATED: rule:disk:check -->`usage storage`<!-- END GENERATED: rule:disk:check -->로 봅니다. -> [스토리지와 데이터](../guide/storage.md)
