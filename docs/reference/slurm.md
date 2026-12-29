@@ -330,6 +330,13 @@ trap 'touch "$CKPT_DIR/ckpt.request"' TERM
 scontrol show job <JOBID> | grep -i tres
 ```
 
+#### CPU 수와 코어
+
+Slurm이 세는 **CPU 1개는 하드웨어 스레드 1개**입니다. 코어 하나에 스레드가 2개 있으므로(하이퍼스레딩) CPU 2개가 코어 1개입니다. 예를 들어 `-c 16`은 코어 8개입니다.
+
+- 코어는 **통째로** 할당됩니다. 다른 잡과 코어를 나눠 쓰는 일은 없습니다.
+- CPU를 홀수로 요청하면 코어 단위에 맞춰 하나 더 할당됩니다.
+
 ### 자원 격리
 
 잡마다 CPU, GPU, 메모리가 cgroup으로 격리됩니다.
