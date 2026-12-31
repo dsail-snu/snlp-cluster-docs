@@ -982,6 +982,25 @@
   "partitions": [
     {
       "cpus": 0,
+      "default": false,
+      "gpu_types": [
+        "titan_v",
+        "v100",
+        "2080_ti",
+        "rtx_8000",
+        "a40"
+      ],
+      "gpus": 8,
+      "max_time_seconds": 604800,
+      "memory_mb": 0,
+      "name": "cpu",
+      "nodes": 5,
+      "preemptible": null,
+      "qos": [],
+      "tier": 0
+    },
+    {
+      "cpus": 0,
       "default": true,
       "gpu_types": [
         "titan_v",
@@ -1011,8 +1030,8 @@
     "actions_days": 7,
     "cpu_jobs_on_gpu_nodes": null,
     "cpu_jobs_use_default_memory": true,
-    "force_cpu_partition": false,
-    "force_gpu_partition": false,
+    "force_cpu_partition": true,
+    "force_gpu_partition": true,
     "gpu_jobs_use_defaults": true,
     "gpu_nodes_gpu_only": false,
     "gpu_nodes_shared": true,
@@ -1037,7 +1056,7 @@
     "running_limits": false,
     "session_qos": [],
     "stale_days": 60,
-    "strict_gpu_type": false,
+    "strict_gpu_type": true,
     "submit_holds": false,
     "submit_holds_disk": false,
     "warn_fraction": 0.9
