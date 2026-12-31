@@ -26,12 +26,12 @@
 <!-- BEGIN GENERATED: commands:table -->
 | 명령 | 내용 |
 |---|---|
-| `qos` | 쓸 수 있는 QoS와 사용자당 한도 |
+| `qos` | QoS마다 사용량과 한도, 선점 관계 |
 | `sq` | 큐, 사용자별 사용 자원, 파티션별 남은 자원 |
 | `usage` | 모든 규칙과 한도별 내 현황 |
 | `usage gpu` | 실행 중이거나 종료된 잡의 GPU 사용률, SM 활동, 메모리, 전력 |
 | `usage storage` | 내 사용량과 파일 수, 경고 수준과 한도 |
-| `usage io` | 공유 스토리지 I/O 점유율, 내 잡과 로그인 노드 세션의 I/O, 과다 점유 여부 |
+| `usage io` | 내 잡과 로그인 노드 세션의 I/O |
 | `usage submit` | 실행 자원 한도, 제출 잡 한도, 새 잡 거부 여부와 이유 |
 | `usage login-node` | 이 로그인 노드의 내 CPU, 메모리, 프로세스 수, /tmp 사용량과 사용자별 한도 |
 | `usage actions` | 최근 규칙이 내게 한 자동 조치 |
@@ -77,11 +77,11 @@
 | `-a`, `--all` | everything: everyone's jobs (--queue all), USERS, every pool's nodes, and after this cluster each other one its accounting database serves |
 | `--no-queue` | no job list (--queue none) |
 | `-U`, `--users` | who holds what (each GPU type under a high QoS and a low one), each user's share of the GPUs (기본: 끔) |
-| `--teams` | with USERS, each user's team and each team's high QoS quota in use (기본: 켬) |
+| `--teams` | each job's and user's team, and with USERS each team's quota of GPUs in use (기본: 켬) |
 | `-W`, `--why` | why jobs wait: reason families, then Slurm's codes and its words for each |
 | `--resources` | the CPU / memory / GPU table |
 | `-d`, `--detail` | full node states and reasons, and who is behind each pending reason |
-| `--group` | pending jobs above running ones, each by pool; then by node and QoS, or the pending by priority (--no-group: job ID order) |
+| `--group` | pending jobs above running ones, each by pool, node, QoS, user and job ID (--no-group: by job ID alone) |
 | `--start` | only the pending jobs, with when Slurm expects each to start (empty: not worked out yet), the first to start first |
 | `-S`, `--sort` `COLUMNS` | the job list by these columns, a - before one for the largest first, as --sort=-prio (id, name, user, state, partition, qos, nodes, cpu, gres, time, limit, prio, start) |
 | `-r`, `--array` | each waiting task of a job array on a line of its own |
@@ -231,7 +231,7 @@ sbatch --qos=high job.sbatch    # --qos 생략 시 low
 
 | 요소 | 의미 |
 |---|---|
-| **QoS** | `high`, `medium`, `low` 순서로 앞섭니다 |
+| **QoS** | `high`가 `low`보다 항상 앞섭니다 |
 | **Fairshare** | 같은 QoS 안에서는 최근에 적게 쓴 사람이 앞섭니다. 많이 쓸수록 점수가 내려가고, 시간이 지나면 서서히 회복됩니다 |
 
 요소별 가중치와 회복 속도(반감기)는 클러스터 설정이며, 아래 명령으로 확인합니다.
@@ -254,7 +254,7 @@ sprio -l                 # 대기 중인 잡 전체
 
 ### Fairshare와 과금
 
-여기서 과금은 돈이 아니라 **Fairshare 계산에 쓰는 사용량 점수**입니다. 자원마다 얼마나 무겁게 셀지는 파티션 설정 `TRESBillingWeights`가 정합니다. GPU만 세고, 타입과 관계없이 한 장을 똑같이 셉니다.
+여기서 과금은 돈이 아니라 **Fairshare 계산에 쓰는 사용량 점수**입니다. 자원마다 얼마나 무겁게 셀지는 파티션 설정 `TRESBillingWeights`가 정합니다. 잡 하나의 사용량은 CPU와 GPU를 각각 가중치로 계산해 **더 큰 쪽 하나**로 셉니다. GPU는 타입과 관계없이 한 장을 똑같이 셉니다.
 
 ```bash
 sshare -U                 # 내 fairshare 점수
@@ -271,8 +271,7 @@ sreport cluster AccountUtilizationByUser start=<YYYY-MM-DD> -t hours
 
 ### 선점 관계
 
-- **`high`는 `low`와 `medium`을 선점**합니다.
-- `medium`은 다른 잡을 선점하지 않고, `high`에 선점될 수 있습니다.
+- **`high`는 `low`를 선점**합니다.
 - 같은 등급끼리는 서로 선점하지 않습니다.
 
 QoS마다 선점하는 QoS(`PREEMPTS`)와 선점당하는 QoS(`PREEMPTED BY`)는 **`qos`로 확인하세요.**

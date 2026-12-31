@@ -165,7 +165,7 @@ cloudflared, ngrok, VS Code Tunnel 같은 터널 프로그램은 **금지**입�
 
 계정에 종료일이 있으면 그다음 날부터 새 잡을 제출할 수 없습니다. 실행 중인 잡은 그대로 실행됩니다.
 종료일의 <!-- BEGIN GENERATED: policy:leave_grace_days -->14<!-- END GENERATED: policy:leave_grace_days -->일 뒤부터는 로그인할 수 없으니, 그 전에 파일을 옮겨 주세요.
-<!-- BEGIN GENERATED: bot:leave -->졸업 등으로 계정을 정리할 때는 관리자에게 알려 주세요.<!-- END GENERATED: bot:leave -->
+<!-- BEGIN GENERATED: bot:leave -->졸업 등으로 계정을 정리할 때는 `/snlp-cluster leave`로 신청하세요.<!-- END GENERATED: bot:leave -->
 
 ## 컨테이너
 

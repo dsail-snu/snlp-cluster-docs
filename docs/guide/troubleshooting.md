@@ -39,7 +39,7 @@ ssh -p <SSH 포트> <아이디>@<로그인 주소>
 | 사유 | 뜻 | 대처 |
 |------|-----|------|
 | `Resources` | 요청한 자원이 아직 비지 않음 | 기다리기. GPU 수나 `--time`을 줄이면 빈틈(backfill)에 먼저 들어갈 수 있음. 다른 서버에 빈 GPU가 있으면 그 서버에 제출 |
-| `Priority` | 우선순위가 더 높은 잡이 앞에 있음 | 기다리기. 급하면 `--qos=medium`이나 `--qos=high` 검토 |
+| `Priority` | 우선순위가 더 높은 잡이 앞에 있음 | 기다리기. 급하면 `--qos=high` 검토 |
 | `ReqNodeNotAvail`, `Reserved` | 점검이나 예약으로 노드를 쓸 수 없음 | 점검이 끝날 때까지 기다리기. 점검의 시작과 종료는 Slack 상태 채널에서 알려 드림 |
 | `Dependency` | 선행 잡(`--dependency`)을 기다리는 중 | 선행 잡 상태 확인 |
 | `DependencyNeverSatisfied` | 선행 잡이 조건을 만족하지 못하고 끝남 | 잡은 자동으로 취소됨. 원인을 고친 뒤 다시 제출 |
@@ -74,7 +74,7 @@ QoS와 우선순위는 [Slurm 레퍼런스](../reference/slurm.md#qos)에 설명
 
 ### `Invalid qos specification`, `Invalid account`
 
-쓸 수 없는 QoS나 계정을 지정했습니다. QoS는 `low`, `medium`, `high` 중에서 고르세요. 내가 쓸 수 있는 QoS는 `qos -m`으로 확인합니다.
+쓸 수 없는 QoS나 계정을 지정했습니다. QoS는 `low`와 `high` 중에서 고르세요. 내가 쓸 수 있는 QoS는 `qos -m`으로 확인합니다.
 
 ### `Invalid generic resource (gres) specification`
 
@@ -105,7 +105,7 @@ GPU 타입 이름을 확인하세요. 쓸 수 있는 이름은 `sinfo -o "%G"`�
 
 ### 잡이 갑자기 다시 큐로 돌아갔어요
 
-잡 기록에 REQUEUE가 남았다면 우선순위가 더 높은 잡에 **선점**됐습니다. `low`와 `medium` 잡은 `high` 잡에 밀릴 수 있습니다.
+잡 기록에 REQUEUE가 남았다면 우선순위가 더 높은 잡에 **선점**됐습니다. `low` 잡은 `high` 잡에 선점될 수 있습니다.
 
 ```bash
 sacct -D -j <JOBID> --format=JobID,State,Reason,Elapsed   # PREEMPTED면 선점 (-D: 다시 큐에 들어가기 전 기록까지)

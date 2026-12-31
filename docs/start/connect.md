@@ -1,7 +1,7 @@
 # 접속하기
 
 클러스터 계정을 처음 받으면 할 일입니다. 순서대로 따라 해 주세요.
-<!-- BEGIN GENERATED: bot:join -->아직 계정이 없다면 관리자에게 신청하세요.<!-- END GENERATED: bot:join -->
+<!-- BEGIN GENERATED: bot:join -->아직 계정이 없다면 Slack에서 `/snlp-cluster join`으로 신청하세요.<!-- END GENERATED: bot:join -->
 
 !!! warning "AI 에이전트를 쓴다면"
     AI 에이전트로 접속하거나 전송하려면 그 에이전트에 [AI 에이전트 규칙](../policy/ai-agents.md)을 반드시 넣어야 합니다.
@@ -138,7 +138,7 @@ df -h /media/*                # 이 서버의 데이터 디스크
 usage storage                 # 내 스토리지 사용량
 ```
 
-- `qos -m`에 `low`, `medium`, `high`가 보이는지 확인하고, 보이지 않으면 관리자에게 문의해 주세요. -> [QoS 설명](../reference/slurm.md#qos)
+- `qos -m`에 `low`와 `high`가 보이는지 확인하고, 보이지 않으면 관리자에게 문의해 주세요. -> [QoS 설명](../reference/slurm.md#qos)
 - 모듈과 CUDA 환경 설정 -> [소프트웨어 모듈](../guide/modules.md)
 - 공간(`/home`, `/media/<폴더>/<아이디>`, `/sw`)과 그 쓰임 -> [스토리지와 데이터](../guide/storage.md)
 

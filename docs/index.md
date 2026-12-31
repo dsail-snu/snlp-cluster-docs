@@ -45,7 +45,7 @@
 ## 꼭 기억할 세 가지
 
 1. **GPU를 오래 쓸 때는 Slurm 잡으로 받으세요.** `--gres=gpu:<GPU 타입>:<개수>`처럼 씁니다. `<GPU 타입>`은 `sq`로 확인합니다. 잡으로 받은 GPU는 다른 사람과 겹치지 않습니다.
-2. **잡의 우선순위는 QoS로 정합니다.** `low`, `medium`, `high`가 있고, `high` 잡은 `low`와 `medium` 잡을 선점할 수 있습니다. -> [QoS와 선점](policy/rules.md#qos)
+2. **잡의 우선순위는 QoS로 정합니다.** `low`와 `high`가 있고, `high` 잡은 `low` 잡을 선점할 수 있습니다. -> [QoS와 선점](policy/rules.md#qos)
 3. **GPU를 다 쓰면 바로 반납하세요.** 셸이나 노트북이 점유한 GPU도 쓰지 않을 때는 `exit` 또는 `scancel <JOBID>`로 돌려주세요.
 
 ## 도움이 필요하면

@@ -30,8 +30,8 @@ Slurm을 **한 번도 써 보지 않은 사람**을 위한 문서입니다. 개�
 | **잡** | 내가 제출하는 작업 하나. 잡마다 고유 번호(JOBID)가 붙습니다. |
 | **파티션** | 노드의 묶음(큐). 이 클러스터에서는 Slurm이 알아서 고르므로 **사용자가 직접 적지 않습니다.** |
 | **GRES** | "Generic RESource". GPU 같은 특수 자원. `--gres=gpu:<GPU 타입>:2` = "그 타입 GPU 2장". |
-| **QoS** | "Quality of Service". 잡의 우선순위와 선점 관계를 정하는 등급. `low`(기본), `medium`, `high`가 있습니다. -> [QoS](../reference/slurm.md#qos) |
-| **선점** | `high` 잡이 `low`나 `medium` 잡의 자원을 가져가는 것. 선점된 잡은 큐로 돌아가 처음부터 다시 실행됩니다. -> [선점](../reference/slurm.md#선점) |
+| **QoS** | "Quality of Service". 잡의 우선순위와 선점 관계를 정하는 등급. `low`(기본)와 `high`가 있습니다. -> [QoS](../reference/slurm.md#qos) |
+| **선점** | `high` 잡이 `low` 잡의 자원을 가져가는 것. 선점된 잡은 큐로 돌아가 처음부터 다시 실행됩니다. -> [선점](../reference/slurm.md#선점) |
 | **할당** | Slurm이 나에게 할당한 자원 한 묶음. 그 안에서 여러 명령(step)을 실행할 수 있습니다. |
 
 ## 가장 많이 쓰는 명령

@@ -111,7 +111,7 @@ exit          # 끝나면 반드시 빠져나와 GPU를 반납합니다
 ### 짧은 실행 반복
 
 짧게 여러 번 실행하려면 GPU를 **한 번만** 할당받고 그 안에서 반복하세요. 디버깅하며 짧은 잡을 `--qos=high`로 계속 새로 내면
-낼 때마다 다른 사람의 `low`, `medium` 잡을 선점할 수 있습니다. 선점된 잡은 처음부터 다시 실행됩니다.
+낼 때마다 다른 사람의 `low` 잡을 선점할 수 있습니다. 선점된 잡은 처음부터 다시 실행됩니다.
 
 ```bash
 salloc --gres=gpu:<GPU 타입>:1 --time=02:00:00   # 이 터미널은 닫지 않음
@@ -214,7 +214,7 @@ sbatch --dependency=afterok:$TRAIN eval.sbatch
 
 ## 체크포인트와 재시작
 
-`low`와 `medium` 잡은 `high` 잡에 [선점](../reference/slurm.md#선점)될 수 있고, 긴 학습은 실행 시간 한도에
+`low` 잡은 `high` 잡에 [선점](../reference/slurm.md#선점)될 수 있고, 긴 학습은 실행 시간 한도에
 걸릴 수 있습니다. 두 경우에 잡이 받는 신호가 다릅니다.
 
 | 상황 | 받는 신호 | 다시 큐로 |
@@ -383,7 +383,7 @@ module load cuda/<버전>
 |---|---|---|
 | `--gres=gpu:<GPU 타입>:N` | GPU 타입, 개수 | GPU 잡은 **항상 명시** |
 | `--job-name=` | 잡 이름 | 알아보기 쉬운 이름 |
-| `--qos=` | QoS | 생략하면 `low`. 먼저 실행해야 할 때 `medium`이나 `high` |
+| `--qos=` | QoS | 생략하면 `low`. 먼저 실행해야 할 때 `high` |
 | `--time=D-HH:MM:SS` | 최대 실행 시간 | 필요한 만큼만. 최대 <!-- BEGIN GENERATED: slurm:max_time_seconds:span -->7일<!-- END GENERATED: slurm:max_time_seconds:span --> |
 | `--cpus-per-task=` | 태스크당 CPU | CPU 잡만 필요한 만큼. GPU 잡은 **생략** |
 | `--mem=` | 메모리 | **생략**. 적으면 제출이 거부됩니다 |
