@@ -1001,19 +1001,77 @@
     },
     {
       "cpus": 0,
-      "default": true,
+      "default": false,
       "gpu_types": [
-        "titan_v",
+        "titan_v"
+      ],
+      "gpus": 8,
+      "max_time_seconds": 604800,
+      "memory_mb": 0,
+      "name": "titan_v",
+      "nodes": 1,
+      "preemptible": null,
+      "qos": [],
+      "tier": 1
+    },
+    {
+      "cpus": 0,
+      "default": false,
+      "gpu_types": [
         "v100",
-        "2080_ti",
-        "rtx_8000",
+        "2080_ti"
+      ],
+      "gpus": 8,
+      "max_time_seconds": 604800,
+      "memory_mb": 0,
+      "name": "v100",
+      "nodes": 1,
+      "preemptible": null,
+      "qos": [],
+      "tier": 1
+    },
+    {
+      "cpus": 0,
+      "default": false,
+      "gpu_types": [
+        "v100",
+        "2080_ti"
+      ],
+      "gpus": 8,
+      "max_time_seconds": 604800,
+      "memory_mb": 0,
+      "name": "2080_ti",
+      "nodes": 1,
+      "preemptible": null,
+      "qos": [],
+      "tier": 1
+    },
+    {
+      "cpus": 0,
+      "default": false,
+      "gpu_types": [
+        "rtx_8000"
+      ],
+      "gpus": 8,
+      "max_time_seconds": 604800,
+      "memory_mb": 0,
+      "name": "rtx_8000",
+      "nodes": 1,
+      "preemptible": null,
+      "qos": [],
+      "tier": 1
+    },
+    {
+      "cpus": 0,
+      "default": false,
+      "gpu_types": [
         "a40"
       ],
       "gpus": 8,
       "max_time_seconds": 604800,
       "memory_mb": 0,
-      "name": "batch",
-      "nodes": 5,
+      "name": "a40",
+      "nodes": 2,
       "preemptible": null,
       "qos": [],
       "tier": 1
@@ -1035,7 +1093,7 @@
     "gpu_jobs_use_defaults": true,
     "gpu_nodes_gpu_only": false,
     "gpu_nodes_shared": true,
-    "gpu_type_defaulted": true,
+    "gpu_type_defaulted": false,
     "gpus_by_partition": {},
     "gpus_per_node": [],
     "grace_days": 3,
@@ -1172,7 +1230,6 @@
       "title_en": "Shared storage I/O",
       "values": {
         "io_cancel_spared_share": 0.08,
-        "io_logins_ended": true,
         "io_mounts": [],
         "io_over_minutes": 15,
         "io_shared_mounts": [],
